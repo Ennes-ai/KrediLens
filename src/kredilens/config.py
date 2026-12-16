@@ -28,6 +28,12 @@ MAX_EMP_LENGTH = 60
 
 # --- Karşı-olgusal ---
 CF_EPS = 0.05  # eşiğin ne kadar altına inilecek (logit uzayında pay)
+# Değiştirilebilir alanların sınırları. Oran: yeni/eski; yıl: eklenen süre.
+CF_AMOUNT_MIN_RATIO = 0.2  # tutar en fazla %80 azaltılabilir, artırılamaz
+CF_INCOME_MAX_RATIO = 1.5  # gelir en fazla %50 artırılabilir, azaltılamaz
+CF_MAX_EXTRA_YEARS = 5.0  # çalışma süresi ve kredi geçmişi en fazla +5 yıl
+CF_TOL = 1e-9
+CF_MIN_SHARE = 0.05  # gereken düşüşün %5inden azını taşıyan değişiklik önerilmez
 
 # --- Ajan ve RAG ---
 MAX_TOOL_CALLS = 5

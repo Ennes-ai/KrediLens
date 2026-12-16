@@ -71,7 +71,8 @@ class CFResult:
     feasible: bool  # sınırlar içinde çözüm bulunduysa True
     p_before: float
     p_after: float
-    changes: dict[str, float] = field(default_factory=dict)  # alan → yeni değer farkı
+    # her değişiklik: {"field", "label", "from", "to", "unit"} (ekrana ve doğrulayıcıya hazır)
+    changes: list[dict] = field(default_factory=list)
     fixed: list[str] = field(default_factory=list)  # kullanıcının değiştiremediği alanlar
 
 
