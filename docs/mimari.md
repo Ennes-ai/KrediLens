@@ -60,16 +60,20 @@ class ToolCall:
     name: str
     args: dict
 
+
 @dataclass
 class LLMResponse:
     text: str | None
     tool_calls: list[ToolCall]
 
+
 class LLMUnavailable(Exception):
     """LLM şu an cevap veremiyor (ağ, kota, anahtar). Başka istemci denenebilir."""
 
+
 class LLMClient(Protocol):
     def generate(self, messages: list[dict], tools: list[dict]) -> LLMResponse: ...
+
 
 class Retriever(Protocol):
     def search(self, query: str, k: int = 3) -> list[Chunk]: ...
@@ -95,6 +99,7 @@ def build_llm(cfg: Config) -> LLMClient:
     if cfg.llm_provider == "offline" or not cfg.gemini_api_key:
         return OfflineClient()
     return FallbackClient([CachingClient(GeminiClient(cfg)), OfflineClient()])
+
 
 def build_agent(cfg: Config, applicant: Applicant) -> Agent:
     bundle = load_bundle(cfg.model_path)
