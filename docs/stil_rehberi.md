@@ -95,15 +95,15 @@ def min_norm_to_hyperplane(w: np.ndarray, d: float, W: np.ndarray | None = None)
 ```python
 """Modülün tek cümlelik amacı (Türkçe)."""
 
-from __future__ import annotations      # 1) standart kütüphane
+from __future__ import annotations  # 1) standart kütüphane
 
 import json
 from dataclasses import dataclass
 from pathlib import Path
 
-import numpy as np                      # 2) üçüncü parti
+import numpy as np  # 2) üçüncü parti
 
-from kredilens import config            # 3) kendi modüllerimiz
+from kredilens import config  # 3) kendi modüllerimiz
 from kredilens.domain import CFResult
 ```
 

@@ -74,9 +74,19 @@ def test_applicant_extreme_values(): row = fs.applicant_to_row({..., "person_inc
 - [ ] **Step 1: Write failing tests**
 ```python
 def test_gradient_matches_finite_difference(): ...  # sayısal türev ile |fark| < 1e-5
-def test_newton_converges_fast(): m = LogReg().fit_newton(X, y); assert len(m.history) <= 15
-def test_gd_matches_newton_and_sklearn(): assert np.allclose(gd.w, nt.w, atol=1e-2) and np.allclose(nt.w, sk.coef_[0], atol=1e-3)  # sklearn C = 1/(lam*n)
-def test_hessian_psd(): assert np.linalg.eigvalsh(H).min() >= -1e-10  # konvekslik
+def test_newton_converges_fast():
+    m = LogReg().fit_newton(X, y)
+    assert len(m.history) <= 15
+
+
+def test_gd_matches_newton_and_sklearn():
+    assert np.allclose(gd.w, nt.w, atol=1e-2) and np.allclose(
+        nt.w, sk.coef_[0], atol=1e-3
+    )  # sklearn C = 1/(lam*n)
+
+
+def test_hessian_psd():
+    assert np.linalg.eigvalsh(H).min() >= -1e-10  # konvekslik
 ```
 - [ ] **Step 2:** Run → FAIL
 - [ ] **Step 3:** Implement. GD adımı η = 1/L, L = 0.25·λ_max(XᵀX)/n + lam (güç yöntemi ya da eigvalsh). Newton: `np.linalg.solve(H, g)`. `scripts/train.py`: λ ∈ {1e-4, 1e-3, 1e-2, 1e-1} doğrulama log-loss ile seçer, eşik τ'yu doğrulamada bulur, test AUC/F1/accuracy/recall'u `metrics`e yazar, `artifacts/model.pkl` kaydeder ve metrikleri yazdırır.
@@ -100,12 +110,30 @@ def test_hessian_psd(): assert np.linalg.eigvalsh(H).min() >= -1e-10  # konveksl
 
 - [ ] **Step 1: Write failing tests**
 ```python
-def test_homework_plane(): assert np.allclose(min_norm_to_hyperplane(np.array([2.,1,-1]), 5.0), [5/3, 5/6, -5/6])
-def test_kkt_respects_signs(): r = counterfactual(b, risky_app); assert all(c["to"] <= c["from"] for c in r.changes if c["field"] == "loan_amnt")
-def test_flip_verified(): assert r.feasible and r.p_after < b.tau
-def test_low_risk_needs_nothing(): assert counterfactual(b, safe_app).needed is False
-def test_all_fixed_infeasible(): assert counterfactual(b, risky_app, fixed=list(ACTIONABLE)).feasible is False
-def test_fixed_field_unchanged(): r = counterfactual(b, risky_app, fixed=["person_income"]); assert "person_income" not in {c["field"] for c in r.changes}
+def test_homework_plane():
+    assert np.allclose(min_norm_to_hyperplane(np.array([2.0, 1, -1]), 5.0), [5 / 3, 5 / 6, -5 / 6])
+
+
+def test_kkt_respects_signs():
+    r = counterfactual(b, risky_app)
+    assert all(c["to"] <= c["from"] for c in r.changes if c["field"] == "loan_amnt")
+
+
+def test_flip_verified():
+    assert r.feasible and r.p_after < b.tau
+
+
+def test_low_risk_needs_nothing():
+    assert counterfactual(b, safe_app).needed is False
+
+
+def test_all_fixed_infeasible():
+    assert counterfactual(b, risky_app, fixed=list(ACTIONABLE)).feasible is False
+
+
+def test_fixed_field_unchanged():
+    r = counterfactual(b, risky_app, fixed=["person_income"])
+    assert "person_income" not in {c["field"] for c in r.changes}
 ```
 - [ ] **Step 2:** Run → FAIL
 - [ ] **Step 3:** Implement. Hedef logit = logit(τ) − eps; d = hedef − mevcut logit. Değiştirilebilir alanların sınırları standart uzaya çevrilir (log alanlar için log(oran)/std). Aktif küme:
@@ -130,8 +158,12 @@ Son adımda x+Δ orijinal birimlere çevrilip `predict_proba` ile p_after hesapl
 
 - [ ] **Step 1: Failing tests**
 ```python
-def test_finds_debt_to_income(): assert kb.search("borç gelir oranı nedir")[0]["id"] == "borc_gelir_orani"
-def test_out_of_scope_returns_empty(): assert kb.search("futbol maçı kaç kaç bitti") == []
+def test_finds_debt_to_income():
+    assert kb.search("borç gelir oranı nedir")[0]["id"] == "borc_gelir_orani"
+
+
+def test_out_of_scope_returns_empty():
+    assert kb.search("futbol maçı kaç kaç bitti") == []
 ```
 - [ ] **Step 2:** Run → FAIL
 - [ ] **Step 3:** Implement. `TfidfVectorizer(analyzer="char_wb", ngram_range=(3,5))`, `##` başlıklarından parçalama, id = dosya adı (parça indeksiyle değil, dosya bazında en iyi parça).
@@ -155,11 +187,31 @@ def test_out_of_scope_returns_empty(): assert kb.search("futbol maçı kaç kaç
 
 - [ ] **Step 1: Failing tests**
 ```python
-def test_extract_turkish_numbers(): assert {6200.0, 32.0} <= set(extract_numbers("tutarı 6.200$ yap, risk %32"))
-def test_validator_catches_invented_number(): ok, issues = validate("Riskin %71", [{"p": 0.32}], ""); assert not ok
-def test_validator_accepts_tool_numbers(): assert validate("Riskin %32", [{"risk_percent": 32.0}], "")[0]
-def test_validator_requires_source_when_rag_used(): assert not validate("Borç/gelir oranı ...", [{"tool": "search_knowledge", "sonuclar": [{"id": "x"}]}], "")[0]
-def test_offline_mode_without_key(monkeypatch): monkeypatch.delenv("GEMINI_API_KEY", raising=False); r = Agent(tb).ask("neden riskliyim?"); assert r.mode == "offline" and r.text
+def test_extract_turkish_numbers():
+    assert {6200.0, 32.0} <= set(extract_numbers("tutarı 6.200$ yap, risk %32"))
+
+
+def test_validator_catches_invented_number():
+    ok, issues = validate("Riskin %71", [{"p": 0.32}], "")
+    assert not ok
+
+
+def test_validator_accepts_tool_numbers():
+    assert validate("Riskin %32", [{"risk_percent": 32.0}], "")[0]
+
+
+def test_validator_requires_source_when_rag_used():
+    assert not validate(
+        "Borç/gelir oranı ...", [{"tool": "search_knowledge", "sonuclar": [{"id": "x"}]}], ""
+    )[0]
+
+
+def test_offline_mode_without_key(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    r = Agent(tb).ask("neden riskliyim?")
+    assert r.mode == "offline" and r.text
+
+
 def test_fake_client_tool_loop(): ...  # sahte client önce get_risk_score çağırır sonra metin döner → trace uzunluğu 1, verified True
 ```
 - [ ] **Step 2:** Run → FAIL
