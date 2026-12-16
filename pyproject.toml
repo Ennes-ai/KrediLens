@@ -37,6 +37,8 @@ ignore = ["D100", "D104", "N803", "N806"]  # N803/N806: matris adları X, H, W m
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["D"]
+"scripts/build_report.py" = ["E501"]  # rapor metni: uzun Türkçe cümleler
+"scripts/report_diagrams.py" = ["E501"]  # şema koordinatları ve etiketleri
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
