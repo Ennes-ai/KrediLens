@@ -76,12 +76,72 @@ def test_results_sorted_by_score(retriever):
     assert scores == sorted(scores, reverse=True)
 
 
-@pytest.mark.parametrize("query", ["futbol maçı kaç kaç bitti", "en iyi pizza tarifi", ""])
+@pytest.mark.parametrize(
+    "query", ["futbol maçı kaç kaç bitti", "en iyi pizza tarifi", "", "hava nasıl", "ne mi?"]
+)
 def test_out_of_scope_returns_empty(retriever, query):
     assert retriever.search(query) == []
 
 
-@pytest.mark.skipif(not any(config.KB_DIR.glob("*.md")), reason="kb/ henüz boş")
-def test_real_kb_loads_and_answers():
-    real = TfidfRetriever(load_chunks(config.KB_DIR), min_score=config.RAG_MIN_SCORE)
-    assert real.search("futbol maçı kaç kaç bitti") == []
+def test_stopwords_removed_before_matching():
+    from kredilens.adapters.tfidf_retriever import strip_stopwords
+
+    assert (
+        strip_stopwords("Borç gelir oranı NEDİR, nasıl hesaplanır?")
+        == "borç gelir oranı hesaplanır"
+    )
+
+
+# --- Gerçek bilgi tabanı (kb/) ---
+
+needs_kb = pytest.mark.skipif(not any(config.KB_DIR.glob("*.md")), reason="kb/ henüz boş")
+REAL_QUERIES = {
+    "borç gelir oranı nedir": "borc_gelir_orani",
+    "kredi tutarı riski nasıl etkiler": "kredi_tutari",
+    "gelirim düşük, sorun mu": "yillik_gelir",
+    "kredi geçmişi neden önemli": "kredi_gecmisi",
+    "geçmişte temerrüt kaydım var": "temerrut_kaydi",
+    "çalışma sürem kısa": "calisma_suresi",
+    "kirada oturmak riski artırır mı": "ev_durumu",
+    "kredi amacı neden önemli": "kredi_amaci",
+    "yaşım riski etkiler mi": "yas",
+    "temerrüt nedir": "temerrut",
+    "risk skoru nasıl hesaplanıyor": "risk_skoru_nasil_hesaplanir",
+    "eşik neden yüzde 38": "risk_esigi",
+    "önerileri nasıl buluyorsun": "degisiklik_onerisi",
+    "model ne kadar güvenilir, sınırları ne": "modelin_sinirlari",
+    "bu bir banka kararı mı": "bu_arac_ne_degildir",
+    "kredi notumu nasıl yükseltirim": "kredi_notu",
+    "cayma hakkı var mı": "tuketici_kredisi_haklari",
+    "erken ödeme yapabilir miyim": "tuketici_kredisi_haklari",
+    "verilerim nereye gidiyor, KVKK": "etik_ve_veri_gizliligi",
+}
+
+
+@pytest.fixture(scope="module")
+def real_retriever() -> TfidfRetriever:
+    return TfidfRetriever(load_chunks(config.KB_DIR), min_score=config.RAG_MIN_SCORE)
+
+
+@needs_kb
+@pytest.mark.parametrize(("query", "expected"), REAL_QUERIES.items())
+def test_real_kb_finds_right_document(real_retriever, query, expected):
+    hits = real_retriever.search(query)
+    assert hits and hits[0].id == expected
+
+
+@needs_kb
+@pytest.mark.parametrize(
+    "query",
+    [
+        "futbol maçı kaç kaç bitti",
+        "en iyi pizza tarifi",
+        "hava nasıl",
+        "bugün ne giysem",
+        "python nasıl öğrenilir",
+        "bitcoin alayım mı",
+        "istanbul nüfusu kaç",
+    ],
+)
+def test_real_kb_out_of_scope_returns_empty(real_retriever, query):
+    assert real_retriever.search(query) == []

@@ -37,7 +37,7 @@ CF_MIN_SHARE = 0.05  # gereken düşüşün %5inden azını taşıyan değişikl
 
 # --- Ajan ve RAG ---
 MAX_TOOL_CALLS = 5
-RAG_MIN_SCORE = 0.15
+RAG_MIN_SCORE = 0.17  # 18 belgelik kb ve dolgu kelimesi ayıklamasıyla ayarlandı (16 Ara)
 RAG_TOP_K = 3
 HISTORY_TURNS = 6  # LLM'e gönderilen son sohbet mesajı sayısı
 KB_SNIPPET_CHARS = 300  # şablon cevapta bilgi tabanından alıntı uzunluğu

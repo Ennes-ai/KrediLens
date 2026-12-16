@@ -194,7 +194,7 @@ Değiştirilebilir alanlar: tutar (yalnız azalır, en az %20'si), gelir (yalnı
 - `.env` git'e girmez, `.env.example` girer.
 - `config.py` `.env`'yi `load_dotenv(override=True)` ile okur: projenin `.env`'si sistem ortam değişkenlerinin önüne geçer (Enes'in sisteminde eski bir anahtar tanımlı). Anahtarın kaynağı loglanır, değeri asla.
 - `gemini-2.5-flash` yeni kullanıcılara kapalı (404). `gemini-3.5-flash` canlı denemede 503 (yoğun talep) ve ücretsiz kotada dakikada 5 istek sınırına takıldı; varsayılan `gemini-3.5-flash-lite` (2–5 sn, 16 Ara 2026'da 4 soru türüyle test edildi).
-- `config.py` sabitleri: `MAX_TOOL_CALLS = 5`, `RAG_MIN_SCORE = 0.15`, `CF_EPS = 0.05`, `SEED = 42`, `RETRY_DELAYS = (1, 2, 4)`, `LLM_TIMEOUT_S = 20`, yollar.
+- `config.py` sabitleri: `MAX_TOOL_CALLS = 5`, `RAG_MIN_SCORE = 0.17`, `CF_EPS = 0.05`, `SEED = 42`, `RETRY_DELAYS = (1, 2, 4)`, `LLM_TIMEOUT_S = 20`, yollar.
 
 ## 11. Test stratejisi
 

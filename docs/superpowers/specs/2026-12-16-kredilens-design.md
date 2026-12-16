@@ -66,7 +66,7 @@ B planı: anahtar yok / kota dolu / doğrulama başarısız → kural tabanlı y
 - Bilgi tabanı: `kb/*.md`, 15–20 kısa Türkçe doküman (veri sözlüğü, borç/gelir oranı, kredi geçmişi, temerrüt kaydı, tüketici hakları, modelin sınırları, etik). Her dokümanın başlığı ve kaynak bağlantısı var.
 - Parçalama: başlık bazlı, ~500 karakter.
 - Erişim: karakter n-gram TF-IDF + kosinüs (çevrimdışı, kota harcamaz, Türkçe eklerine dayanıklı). Top-3.
-- Eşik: en iyi benzerlik < 0.15 ise "kaynak yok" döner.
+- Eşik: en iyi benzerlik < 0.17 ise "kaynak yok" döner.
 
 ### 5. Ajan (`agent.py`, `tools.py`)
 - google-genai function calling, model `GEMINI_MODEL` (varsayılan gemini-3.5-flash-lite), temperature 0.

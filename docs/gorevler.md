@@ -80,7 +80,7 @@ Saatler tahmini; toplam ~12 saat. Bağımlılık: **⛓** işaretli görev, yan�
 - [ ] `.env.example` → `.env`, kendi `GEMINI_API_KEY`'ini yaz
 - [ ] Oku: `docs/mimari.md` (1-4. bölümler yeter), `docs/stil_rehberi.md`, `docs/is_bolumu.md`
 
-### D2. Bilgi tabanı dokümanları (2 sa) · dal: `docs/kb`
+### D2. Bilgi tabanı dokümanları (2 sa) · dal: `docs/kb` · ✅ Enes yaptı (18 belge)
 - [ ] `docs/is_bolumu.md`'deki şablonla 15–20 dosya: `kb/<id>.md` (id İngilizce karaktersiz snake_case: `borc_gelir_orani.md`)
 - [ ] Her dosyada `kaynak:` satırı (resmi/güvenilir site linki ya da "veri sözlüğü")
 - [ ] Önce 3 tanesini (`borc_gelir_orani`, `kredi_gecmisi`, `temerrut_kaydi`) bitirip PR aç → Enes E5'e başlayabilir
