@@ -21,6 +21,7 @@ class ToolCall:
 
     name: str
     args: dict
+    signature: str | None = None  # Gemini 3 "thought signature" (base64); aynen geri gönderilir
 
 
 @dataclass
