@@ -1,5 +1,7 @@
 # KrediLens Implementation Plan
 
+> **Güncel görev listesi ve klasör yapısı:** `docs/gorevler.md` ve `docs/mimari.md` önceliklidir.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Kredi başvurusunun riskini hesaplayan, en küçük iyileştirmeyi Lagrange/KKT ile bulan ve bunu RAG destekli Gemini ajanıyla doğrulanmış Türkçe cevaba çeviren Streamlit prototipi.
@@ -32,7 +34,7 @@
 ### Task 1: Proje iskeleti + veri hazırlama
 
 **Files:**
-- Create: `pyproject.toml`, `.gitignore`, `src/kredilens/__init__.py`, `src/kredilens/data.py`
+- Create: `pyproject.toml`, `.gitignore`, `src/kredilens/__init__.py`, `src/kredilens/core/data.py`
 - Test: `tests/test_data.py`
 
 **Interfaces:**
@@ -57,7 +59,7 @@ def test_applicant_extreme_values(): row = fs.applicant_to_row({..., "person_inc
 ### Task 2: Elle lojistik regresyon (GD + Newton)
 
 **Files:**
-- Create: `src/kredilens/model.py`, `scripts/train.py`
+- Create: `src/kredilens/core/model.py`, `scripts/train.py`
 - Test: `tests/test_model.py`
 
 **Interfaces:**
@@ -84,7 +86,7 @@ def test_hessian_psd(): assert np.linalg.eigvalsh(H).min() >= -1e-10  # konveksl
 ### Task 3: Karşı-olgusal çözücü (Lagrange + KKT)
 
 **Files:**
-- Create: `src/kredilens/counterfactual.py`
+- Create: `src/kredilens/core/counterfactual.py`
 - Test: `tests/test_counterfactual.py`
 
 **Interfaces:**
@@ -120,7 +122,7 @@ Son adımda x+Δ orijinal birimlere çevrilip `predict_proba` ile p_after hesapl
 ### Task 4: RAG bilgi tabanı
 
 **Files:**
-- Create: `kb/*.md` (15–20 doküman, her biri `# Başlık`, `kaynak: <url veya "veri sözlüğü">` satırı, ~150–400 kelime), `src/kredilens/rag.py`
+- Create: `kb/*.md` (15–20 doküman, her biri `# Başlık`, `kaynak: <url veya "veri sözlüğü">` satırı, ~150–400 kelime), `src/kredilens/core/rag.py`
 - Test: `tests/test_rag.py`
 
 **Interfaces:**
@@ -139,7 +141,7 @@ def test_out_of_scope_returns_empty(): assert kb.search("futbol maçı kaç kaç
 ### Task 5: Araçlar, doğrulayıcı, ajan
 
 **Files:**
-- Create: `src/kredilens/tools.py`, `src/kredilens/validator.py`, `src/kredilens/agent.py`
+- Create: `src/kredilens/agent/tools.py`, `src/kredilens/agent/validator.py`, `src/kredilens/agent/agent.py`
 - Test: `tests/test_validator.py`, `tests/test_agent.py`
 
 **Interfaces:**
