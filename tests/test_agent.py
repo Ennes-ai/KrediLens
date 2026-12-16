@@ -150,3 +150,14 @@ def test_history_is_trimmed(toolbox):
 def test_offline_source_sets_mode(toolbox):
     fake = FakeClient([LLMResponse(text="Merhaba.", source="offline")])
     assert Agent(toolbox, fake).ask("selam").mode == "offline"
+
+
+def test_tool_call_signature_is_sent_back(toolbox):
+    """Gemini 3 'thought signature' ister: ajan imzayı bir sonraki isteğe taşımalı."""
+    from kredilens.agent.ports import ToolCall
+
+    first = LLMResponse(text=None, tool_calls=[ToolCall("get_risk_score", {}, signature="c2ln")])
+    fake = FakeClient([first, say(risk_text(toolbox))])
+    Agent(toolbox, fake).ask("?")
+    assistant = fake.calls[1]["messages"][-2]
+    assert assistant["tool_calls"][0]["signature"] == "c2ln"

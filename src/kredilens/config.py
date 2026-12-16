@@ -51,7 +51,7 @@ VALIDATOR_REL_TOL = 0.01  # yuvarlama payı: %1 göreli fark kabul
 VALIDATOR_ABS_TOL = 0.05  # küçük sayılar için mutlak pay
 
 # --- LLM bağlantısı ---
-DEFAULT_MODEL = "gemini-3.5-flash"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 RETRY_DELAYS = (1, 2, 4)  # saniye: üstel geri çekilme (exponential backoff)
 LLM_TIMEOUT_S = 20
 
@@ -67,6 +67,7 @@ class Settings:
     model_path: Path = MODEL_PATH
     kb_dir: Path = KB_DIR
     rag_min_score: float = RAG_MIN_SCORE
+    cache_dir: Path = CACHE_DIR
 
 
 def load_settings(env_file: Path | None = ENV_FILE) -> Settings:

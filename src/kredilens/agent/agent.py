@@ -50,7 +50,10 @@ class Agent:
                     {
                         "role": "assistant",
                         "content": response.text,
-                        "tool_calls": [{"name": c.name, "args": c.args} for c in calls],
+                        "tool_calls": [
+                            {"name": c.name, "args": c.args, "signature": c.signature}
+                            for c in calls
+                        ],
                     }
                 )
                 for call in calls:
