@@ -106,7 +106,7 @@ Saatler tahmini; toplam ~12 saat. Bağımlılık: **⛓** işaretli görev, yan�
 ```
 `type`: `counterfactual` | `constrained` | `knowledge` | `out_of_scope`. Geçerli değerler: ev durumu `RENT/OWN/MORTGAGE/OTHER`; amaç `EDUCATION/MEDICAL/VENTURE/PERSONAL/DEBTCONSOLIDATION/HOMEIMPROVEMENT`; temerrüt `Y/N`.
 
-### D4. Öneri formu taslağı (1,5 sa) · `docs/oneri-formu`
+### D4. Öneri formu taslağı (1,5 sa) · `docs/oneri-formu` · ✅ Enes (docs/KrediLens_Proje_Raporu.pdf)
 - [ ] `docs/oneri_formu.md`: PDF'teki 10 bölüm başlığıyla (isim/akronim, ekip, teknik odak, problem, amaç/kapsam, sistem akışı, gereksinimler/etik, iş paketleri, takvim + B planı, çıktılar + TÜBİTAK 2209-A)
 - [ ] Kaynaklar: `docs/superpowers/specs/...design.md` ve `docs/mimari.md` (oradan özetle, kopyala-yapıştır değil)
 - [ ] Sonuç sayıları (AUC vb.) için `[E3 sonrası]` yer tutucusu bırak
