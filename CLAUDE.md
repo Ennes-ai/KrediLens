@@ -1,6 +1,6 @@
 # KrediLens
 
-Kredi başvurusu öz-değerlendirme asistanı (ders projesi, teslim 19 Aralık 2026). Riski elle yazılmış lojistik regresyon hesaplar, "en küçük iyileştirmeyi" Lagrange/KKT çözer, Gemini ajanı bu araçları çağırıp doğrulanmış Türkçe cevap verir. Ekip: Enes (çekirdek + ajan), Doğukan (arayüz + kb + değerlendirme).
+Kredi başvurusu öz-değerlendirme asistanı (ders projesi, teslim 19 Aralık 2026-Yarına 18 aralık 2026 yetiştirmemiz lazım). Riski elle yazılmış lojistik regresyon hesaplar, "en küçük iyileştirmeyi" Lagrange/KKT çözer, Gemini ajanı bu araçları çağırıp doğrulanmış Türkçe cevap verir. Ekip: Enes (çekirdek + ajan), Doğukan (arayüz + kb + değerlendirme).
 
 ## Önce oku
 - `docs/mimari.md`: katmanlar, portlar, hata yönetimi (kaynak doğru budur)

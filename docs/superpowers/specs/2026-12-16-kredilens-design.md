@@ -69,7 +69,7 @@ B planı: anahtar yok / kota dolu / doğrulama başarısız → kural tabanlı y
 - Eşik: en iyi benzerlik < 0.15 ise "kaynak yok" döner.
 
 ### 5. Ajan (`agent.py`, `tools.py`)
-- google-genai function calling, model `GEMINI_MODEL` (varsayılan gemini-2.5-flash), temperature 0.
+- google-genai function calling, model `GEMINI_MODEL` (varsayılan gemini-3.5-flash), temperature 0.
 - Sistem talimatı: sayıları yalnızca araç çıktılarından al, bilgi sorularında `search_knowledge` kullan ve `[kaynak: id]` yaz, tıbbi/hukuki/kesin finansal hüküm verme.
 - Döngü: en fazla 5 araç çağrısı; araç sonuçları iz (trace) olarak saklanır ve ekranda gösterilir.
 

@@ -17,7 +17,7 @@
 - Veri: `data/credit_risk_dataset.csv`; `loan_grade`, `loan_int_rate`, `loan_percent_income` modele girmez.
 - Bölme 70/15/15 stratified, seed=42.
 - Değiştirilebilir alanlar ve sınırlar: tutar Δ≤0 (min %20'si), gelir Δ≥0 (max +%50), çalışma süresi ve kredi geçmişi Δ≥0 (max +5 yıl). Yaş, ev durumu, amaç, geçmiş temerrüt sabit.
-- Ajan: `GEMINI_MODEL` ortam değişkeni (varsayılan `gemini-2.5-flash`), temperature 0, en fazla 5 araç çağrısı.
+- Ajan: `GEMINI_MODEL` ortam değişkeni (varsayılan `gemini-3.5-flash`), temperature 0, en fazla 5 araç çağrısı.
 - RAG eşiği: en iyi kosinüs < 0.15 → "kaynak yok".
 - Her AI cevabının altında: "AI üretimidir, banka kararı değildir."
 - Kullanıcıya görünen tüm metin Türkçe.

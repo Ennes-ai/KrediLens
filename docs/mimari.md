@@ -185,8 +185,10 @@ Değiştirilebilir alanlar: tutar (yalnız azalır, en az %20'si), gelir (yalnı
 
 ## 10. Yapılandırma ve sırlar
 
-- Ortam değişkenleri: `GEMINI_API_KEY`, `GEMINI_MODEL` (varsayılan `gemini-2.5-flash`), `LLM_PROVIDER` (`gemini` | `offline`).
+- Ortam değişkenleri: `GEMINI_API_KEY`, `GEMINI_MODEL` (varsayılan `gemini-3.5-flash`), `LLM_PROVIDER` (`gemini` | `offline`).
 - `.env` git'e girmez, `.env.example` girer.
+- `config.py` `.env`'yi `load_dotenv(override=True)` ile okur: projenin `.env`'si sistem ortam değişkenlerinin önüne geçer (Enes'in sisteminde eski bir anahtar tanımlı). Anahtarın kaynağı loglanır, değeri asla.
+- `gemini-2.5-flash` yeni kullanıcılara kapalı (404); varsayılan `gemini-3.5-flash` (16 Ara 2026'da test edildi).
 - `config.py` sabitleri: `MAX_TOOL_CALLS = 5`, `RAG_MIN_SCORE = 0.15`, `CF_EPS = 0.05`, `SEED = 42`, `RETRY_DELAYS = (1, 2, 4)`, `LLM_TIMEOUT_S = 20`, yollar.
 
 ## 11. Test stratejisi
