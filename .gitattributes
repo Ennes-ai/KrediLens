@@ -1,0 +1,4 @@
+# Tüm metin dosyaları depoda LF satır sonuyla saklanır (Windows/Mac/Linux farkı diff'i bozmasın)
+* text=auto eol=lf
+*.png binary
+*.pkl binary

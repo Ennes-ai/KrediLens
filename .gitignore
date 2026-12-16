@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# Sırlar: API anahtarı ASLA git'e girmez
+.env
+
+# Üretilen dosyalar (koddan yeniden üretilebilir)
+artifacts/
+.cache/
+
+# Veri: Kaggle'dan indirilir (README'de anlatılıyor)
+data/*.csv
+
+# Editör / işletim sistemi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
