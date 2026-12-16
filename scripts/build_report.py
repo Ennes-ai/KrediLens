@@ -199,7 +199,7 @@ def part1(m: dict) -> list:
                 "Sorumlusu):</b> Veri ön işleme, numpy ile elle yazılmış lojistik regresyon "
                 "(gradyan inişi ve Newton), Lagrange/KKT öneri motoru, Gemini ajanı ve sayı "
                 "doğrulayıcısı ve uçtan uca entegrasyondan sorumludur.",
-                "<b>Doğukan (Arayüz, Test ve Sunum Sorumlusu):</b> Streamlit arayüzü ve "
+                "<b>Doğukan Kalyoncu (Arayüz, Test ve Sunum Sorumlusu):</b> Streamlit arayüzü ve "
                 "grafikler (Analiz, Sohbet, Model sekmeleri), bilgi tabanı içeriğinin denetimi, 20 "
                 "test senaryosunun insan değerlendirmesi (1–5 puan), hata analizi ve demo "
                 "sunumunun hazırlanmasından sorumludur.",
@@ -582,7 +582,7 @@ def build() -> None:
         topMargin=1.8 * cm,
         bottomMargin=2.1 * cm,
         title="KrediLens: Ders Projesi Önerisi ve Prototip Raporu",
-        author="Enes Dursun, Doğukan",
+        author="Enes Dursun, Doğukan Kalyoncu",
     )
     doc.build(story, canvasmaker=NumberedCanvas)
     print(f"Yazıldı: {OUT}")
