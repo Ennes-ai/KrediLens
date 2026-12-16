@@ -22,6 +22,7 @@ Ajan araçları: `get_risk_score()`, `compute_changes(fixed_fields)`, `try_scena
 | Sınıf | `PascalCase` | `GeminiClient`, `CFResult` |
 | Sabit | `UPPER_SNAKE_CASE` | `MAX_TOOL_CALLS = 5` |
 | Modül | kısa `snake_case` | `fallback_client.py` |
+| İstisna: matris | tek büyük harf (matematik geleneği) | `X` (özellik matrisi), `H` (Hessian), `W` (ağırlık matrisi) |
 | Modül içi / özel | `_` ile başlar | `_call_api()` |
 | Boolean | soru gibi | `is_risky`, `has_source`, `needed` |
 | Matematik değişkenleri | formüldeki adı, docstring'de açıklanır | `w`, `b`, `X`, `delta`, `lam`, `tau` |
