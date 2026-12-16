@@ -39,10 +39,16 @@ CF_MIN_SHARE = 0.05  # gereken düşüşün %5inden azını taşıyan değişikl
 MAX_TOOL_CALLS = 5
 RAG_MIN_SCORE = 0.15
 RAG_TOP_K = 3
+HISTORY_TURNS = 6  # LLM'e gönderilen son sohbet mesajı sayısı
+KB_SNIPPET_CHARS = 300  # şablon cevapta bilgi tabanından alıntı uzunluğu
 
 # --- Risk modeli ---
 LAMBDA_GRID = (1e-4, 1e-3, 1e-2, 1e-1)  # L2 ceza adayları, doğrulamada seçilir
 TOP_FACTORS = 3  # açıklamada gösterilen en etkili özellik sayısı
+
+# --- Doğrulayıcı ---
+VALIDATOR_REL_TOL = 0.01  # yuvarlama payı: %1 göreli fark kabul
+VALIDATOR_ABS_TOL = 0.05  # küçük sayılar için mutlak pay
 
 # --- LLM bağlantısı ---
 DEFAULT_MODEL = "gemini-3.5-flash"
