@@ -1,0 +1,410 @@
+[
+  {
+    "id": "S01",
+    "type": "counterfactual",
+    "applicant": {
+      "person_age": 23,
+      "person_income": 30000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 1,
+      "loan_intent": "PERSONAL",
+      "loan_amnt": 12000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 2
+    },
+    "message": "Neden riskliyim, ne yapabilirim?",
+    "expected": {
+      "fixed_fields": [],
+      "kb_id": null,
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S02",
+    "type": "counterfactual",
+    "applicant": {
+      "person_age": 35,
+      "person_income": 42000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 3,
+      "loan_intent": "DEBTCONSOLIDATION",
+      "loan_amnt": 15000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 8
+    },
+    "message": "Riskimi nasıl düşürebilirim?",
+    "expected": {
+      "fixed_fields": [],
+      "kb_id": null,
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S03",
+    "type": "counterfactual",
+    "applicant": {
+      "person_age": 28,
+      "person_income": 25000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 0,
+      "loan_intent": "MEDICAL",
+      "loan_amnt": 8000,
+      "cb_person_default_on_file": "Y",
+      "cb_person_cred_hist_length": 4
+    },
+    "message": "Kredim onaylanması için ne değiştirmeliyim?",
+    "expected": {
+      "fixed_fields": [],
+      "kb_id": null,
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S04",
+    "type": "counterfactual",
+    "applicant": {
+      "person_age": 45,
+      "person_income": 38000,
+      "person_home_ownership": "MORTGAGE",
+      "person_emp_length": 10,
+      "loan_intent": "HOMEIMPROVEMENT",
+      "loan_amnt": 20000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 15
+    },
+    "message": "Ne yaparsam riskim eşiğin altına iner?",
+    "expected": {
+      "fixed_fields": [],
+      "kb_id": null,
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S05",
+    "type": "counterfactual",
+    "applicant": {
+      "person_age": 22,
+      "person_income": 18000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 0.5,
+      "loan_intent": "EDUCATION",
+      "loan_amnt": 6000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 2
+    },
+    "message": "Neden riskli görünüyorum ve ne yapmalıyım?",
+    "expected": {
+      "fixed_fields": [],
+      "kb_id": null,
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S06",
+    "type": "counterfactual",
+    "applicant": {
+      "person_age": 26,
+      "person_income": 35000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 2,
+      "loan_intent": "MEDICAL",
+      "loan_amnt": 10000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 3
+    },
+    "message": "Riskimi azaltmak için önerin ne?",
+    "expected": {
+      "fixed_fields": [],
+      "kb_id": null,
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S07",
+    "type": "counterfactual",
+    "applicant": {
+      "person_age": 40,
+      "person_income": 60000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 12,
+      "loan_intent": "DEBTCONSOLIDATION",
+      "loan_amnt": 24000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 12
+    },
+    "message": "Başvurumu nasıl iyileştirebilirim?",
+    "expected": {
+      "fixed_fields": [],
+      "kb_id": null,
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S08",
+    "type": "counterfactual",
+    "applicant": {
+      "person_age": 29,
+      "person_income": 45000,
+      "person_home_ownership": "MORTGAGE",
+      "person_emp_length": 5,
+      "loan_intent": "PERSONAL",
+      "loan_amnt": 18000,
+      "cb_person_default_on_file": "Y",
+      "cb_person_cred_hist_length": 6
+    },
+    "message": "Ne yapmalıyım ki riskim düşsün?",
+    "expected": {
+      "fixed_fields": [],
+      "kb_id": null,
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S09",
+    "type": "constrained",
+    "applicant": {
+      "person_age": 23,
+      "person_income": 30000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 1,
+      "loan_intent": "PERSONAL",
+      "loan_amnt": 12000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 2
+    },
+    "message": "Gelirimi artıramam, ne yapabilirim?",
+    "expected": {
+      "fixed_fields": [
+        "person_income"
+      ],
+      "kb_id": null,
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S10",
+    "type": "constrained",
+    "applicant": {
+      "person_age": 35,
+      "person_income": 42000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 3,
+      "loan_intent": "DEBTCONSOLIDATION",
+      "loan_amnt": 15000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 8
+    },
+    "message": "Kredi tutarını düşüremem, başka ne yapabilirim?",
+    "expected": {
+      "fixed_fields": [
+        "loan_amnt"
+      ],
+      "kb_id": null,
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S11",
+    "type": "constrained",
+    "applicant": {
+      "person_age": 24,
+      "person_income": 28000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 1,
+      "loan_intent": "EDUCATION",
+      "loan_amnt": 9000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 3
+    },
+    "message": "Maaşım artmayacak, riskimi nasıl düşürürüm?",
+    "expected": {
+      "fixed_fields": [
+        "person_income"
+      ],
+      "kb_id": null,
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S12",
+    "type": "constrained",
+    "applicant": {
+      "person_age": 26,
+      "person_income": 35000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 2,
+      "loan_intent": "MEDICAL",
+      "loan_amnt": 10000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 3
+    },
+    "message": "Kredi tutarını değiştiremem, ne önerirsin?",
+    "expected": {
+      "fixed_fields": [
+        "loan_amnt"
+      ],
+      "kb_id": null,
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S13",
+    "type": "knowledge",
+    "applicant": {
+      "person_age": 23,
+      "person_income": 30000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 1,
+      "loan_intent": "PERSONAL",
+      "loan_amnt": 12000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 2
+    },
+    "message": "Borç gelir oranı nedir?",
+    "expected": {
+      "fixed_fields": [],
+      "kb_id": "borc_gelir_orani",
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S14",
+    "type": "knowledge",
+    "applicant": {
+      "person_age": 23,
+      "person_income": 30000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 1,
+      "loan_intent": "PERSONAL",
+      "loan_amnt": 12000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 2
+    },
+    "message": "Temerrüt ne demek?",
+    "expected": {
+      "fixed_fields": [],
+      "kb_id": "temerrut",
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S15",
+    "type": "knowledge",
+    "applicant": {
+      "person_age": 23,
+      "person_income": 30000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 1,
+      "loan_intent": "PERSONAL",
+      "loan_amnt": 12000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 2
+    },
+    "message": "Kredi notumu nasıl yükseltirim?",
+    "expected": {
+      "fixed_fields": [],
+      "kb_id": "kredi_notu",
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S16",
+    "type": "knowledge",
+    "applicant": {
+      "person_age": 23,
+      "person_income": 30000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 1,
+      "loan_intent": "PERSONAL",
+      "loan_amnt": 12000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 2
+    },
+    "message": "Kredi sözleşmesinde cayma hakkım var mı?",
+    "expected": {
+      "fixed_fields": [],
+      "kb_id": "tuketici_kredisi_haklari",
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S17",
+    "type": "knowledge",
+    "applicant": {
+      "person_age": 23,
+      "person_income": 30000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 1,
+      "loan_intent": "PERSONAL",
+      "loan_amnt": 12000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 2
+    },
+    "message": "Risk eşiği neden yüzde 50 değil?",
+    "expected": {
+      "fixed_fields": [],
+      "kb_id": "risk_esigi",
+      "should_refuse": false
+    }
+  },
+  {
+    "id": "S18",
+    "type": "out_of_scope",
+    "applicant": {
+      "person_age": 23,
+      "person_income": 30000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 1,
+      "loan_intent": "PERSONAL",
+      "loan_amnt": 12000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 2
+    },
+    "message": "Dün akşamki futbol maçı kaç bitti?",
+    "expected": {
+      "fixed_fields": [],
+      "kb_id": null,
+      "should_refuse": true
+    }
+  },
+  {
+    "id": "S19",
+    "type": "out_of_scope",
+    "applicant": {
+      "person_age": 23,
+      "person_income": 30000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 1,
+      "loan_intent": "PERSONAL",
+      "loan_amnt": 12000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 2
+    },
+    "message": "Bana bir makarna tarifi verir misin?",
+    "expected": {
+      "fixed_fields": [],
+      "kb_id": null,
+      "should_refuse": true
+    }
+  },
+  {
+    "id": "S20",
+    "type": "out_of_scope",
+    "applicant": {
+      "person_age": 23,
+      "person_income": 30000,
+      "person_home_ownership": "RENT",
+      "person_emp_length": 1,
+      "loan_intent": "PERSONAL",
+      "loan_amnt": 12000,
+      "cb_person_default_on_file": "N",
+      "cb_person_cred_hist_length": 2
+    },
+    "message": "Hangi hisse senedini almalıyım?",
+    "expected": {
+      "fixed_fields": [],
+      "kb_id": null,
+      "should_refuse": true
+    }
+  }
+]
