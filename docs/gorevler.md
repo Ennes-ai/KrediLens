@@ -88,7 +88,7 @@ Saatler tahmini; toplam ~12 saat. Bağımlılık: **⛓** işaretli görev, yan�
 
 **Bitti sayılır:** Her dosya 150–400 kelime, kaynaklı, sade Türkçe; uydurma bilgi yok.
 
-### D3. 20 test senaryosu (1 sa) · `feat/scenarios`
+### D3. 20 test senaryosu (1 sa) · `feat/scenarios` · ✅ Enes (MVP)
 - [ ] `eval/scenarios.json` — 8 riskli başvuru, 4 kısıtlı soru, 5 bilgi sorusu, 3 kapsam dışı soru. Biçim:
 
 ```json
@@ -111,21 +111,21 @@ Saatler tahmini; toplam ~12 saat. Bağımlılık: **⛓** işaretli görev, yan�
 - [ ] Kaynaklar: `docs/superpowers/specs/...design.md` ve `docs/mimari.md` (oradan özetle, kopyala-yapıştır değil)
 - [ ] Sonuç sayıları (AUC vb.) için `[E3 sonrası]` yer tutucusu bırak
 
-### D5. Streamlit iskeleti, sahte veriyle (1,5 sa) · `feat/streamlit-ui` · ⛓ E1
+### D5. Streamlit iskeleti, sahte veriyle (1,5 sa) · `feat/streamlit-ui` · ⛓ E1 · ✅ Enes (MVP, sahte veri adımı atlandı: doğrudan gerçek sisteme bağlandı)
 - [ ] `app.py`: kenar çubuğunda başvuru formu (`Applicant` alanları), üç sekme: **Sohbet**, **Analiz**, **Model**
 - [ ] Sahte veriyle doldur: elle yazılmış bir `RiskResult` ve `CFResult` (domain tipleriyle)
 - [ ] Sohbet sekmesi: `st.chat_message`; her AI mesajının altında "AI üretimidir, banka kararı değildir"; araç izi için `st.expander`; `verified=False` ise "insan kontrolü önerilir" rozeti
 - [ ] Model ve bilgi tabanı yüklemesi için `@st.cache_resource` (Streamlit her tıklamada betiği baştan çalıştırır)
 
-### D6. Grafikler (1 sa) · aynı dal
+### D6. Grafikler (1 sa) · aynı dal · ✅ Enes (MVP)
 - [ ] `src/kredilens/plots.py`: `risk_gauge(risk)`, `changes_table(cf)`, `decision_plane(...)` (Enes yardım eder), `loss_curves(gd_history, newton_history)` (plotly)
 
-### D7. Gerçek sisteme bağlama (1 sa) · ⛓ E7
+### D7. Gerçek sisteme bağlama (1 sa) · ⛓ E7 · ✅ Enes (MVP)
 - [ ] Sahte veriyi `bootstrap.build_agent(cfg, applicant)` ile değiştir
 - [ ] "Çevrimdışı mod" rozeti (`AgentReply.mode == "offline"`)
 - [ ] 3 senaryoyu elle dene, ekran görüntüsü al (sunum için)
 
-### D8. Değerlendirme betiği (1 sa) · `feat/eval` · ⛓ E7
+### D8. Değerlendirme betiği (1 sa) · `feat/eval` · ⛓ E7 · ✅ Enes (MVP; insan puanı sütunu boş)
 - [ ] `eval/run_eval.py`: senaryoları `build_agent` ile çalıştır → `docs/test_raporu.md`
 - [ ] Ölçütler: karar değiştirme oranı, doğrulayıcı geçme oranı, doğru kaynak oranı, kapsam dışı reddetme oranı, senaryo tablosu
 - [ ] Her cevabı elle 1–5 puanla (insan değerlendirmesi sütunu)
