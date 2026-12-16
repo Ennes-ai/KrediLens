@@ -34,6 +34,10 @@ MAX_TOOL_CALLS = 5
 RAG_MIN_SCORE = 0.15
 RAG_TOP_K = 3
 
+# --- Risk modeli ---
+LAMBDA_GRID = (1e-4, 1e-3, 1e-2, 1e-1)  # L2 ceza adayları, doğrulamada seçilir
+TOP_FACTORS = 3  # açıklamada gösterilen en etkili özellik sayısı
+
 # --- LLM bağlantısı ---
 DEFAULT_MODEL = "gemini-3.5-flash"
 RETRY_DELAYS = (1, 2, 4)  # saniye: üstel geri çekilme (exponential backoff)
