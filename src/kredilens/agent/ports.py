@@ -2,6 +2,11 @@
 
 `Protocol` = yapısal tip (structural typing / duck typing): bir sınıf bu metotlara
 sahipse kalıtım olmadan da bu portu "takılabilir" sayılır.
+
+Mesaj biçimi (sağlayıcıdan bağımsız; adaptör kendi API'sine çevirir):
+    {"role": "system" | "user", "content": str}
+    {"role": "assistant", "content": str | None, "tool_calls": [{"name": str, "args": dict}]}
+    {"role": "tool", "name": str, "content": dict}
 """
 
 from dataclasses import dataclass, field
@@ -24,6 +29,7 @@ class LLMResponse:
 
     text: str | None
     tool_calls: list[ToolCall] = field(default_factory=list)
+    source: str = "gemini"  # cevabı hangi adaptör üretti: "gemini" | "offline"
 
 
 class LLMUnavailable(Exception):  # noqa: N818 - mimari dokümanındaki adı koruyoruz
