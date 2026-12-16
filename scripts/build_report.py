@@ -195,7 +195,7 @@ def part1(m: dict) -> list:
     s.extend(
         bullets(
             [
-                "<b>Enes Kalyoncu (Matematiksel Model, Optimizasyon, LLM Ajanı ve Entegrasyon "
+                "<b>Enes Dursun (Matematiksel Model, Optimizasyon, LLM Ajanı ve Entegrasyon "
                 "Sorumlusu):</b> Veri ön işleme, numpy ile elle yazılmış lojistik regresyon "
                 "(gradyan inişi ve Newton), Lagrange/KKT öneri motoru, Gemini ajanı ve sayı "
                 "doğrulayıcısı, Streamlit arayüzü ve uçtan uca entegrasyondan sorumludur.",
@@ -581,7 +581,7 @@ def build() -> None:
         topMargin=1.8 * cm,
         bottomMargin=2.1 * cm,
         title="KrediLens: Ders Projesi Önerisi ve Prototip Raporu",
-        author="Enes Kalyoncu, Doğukan",
+        author="Enes Dursun, Doğukan",
     )
     doc.build(story, canvasmaker=NumberedCanvas)
     print(f"Yazıldı: {OUT}")
