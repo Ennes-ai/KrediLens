@@ -20,3 +20,5 @@ data/*.csv
 .idea/
 .DS_Store
 Thumbs.db
+.serena/
+.superpowers/
