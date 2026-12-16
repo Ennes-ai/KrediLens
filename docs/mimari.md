@@ -148,9 +148,9 @@ Değiştirilebilir alanlar: tutar (yalnız azalır, en az %20'si), gelir (yalnı
 5. Reddedilirse 1 kez "şunları düzelt"; yine olmazsa şablon + "insan kontrolü önerilir"
 6. `AgentReply` → ekran ("AI üretimidir, banka kararı değildir")
 
-**Araçlar:** `risk_skoru()`, `degisiklik_hesapla(sabit_alanlar)`, `senaryo_dene(degisiklikler)`, `bilgi_ara(soru)`
+**Araçlar:** `get_risk_score()`, `compute_changes(fixed_fields)`, `try_scenario(degisiklikler)`, `search_knowledge(query)`
 
-**Validator:** her sayı araç çıktısında ya da kullanıcı mesajında olmalı (Türkçe sayı biçimi, yuvarlama toleransı); `bilgi_ara` kullanıldıysa cevaptaki `[kaynak: id]` dönen id'lerden biri olmalı; yasak ifadeler ("kesin onay", "garanti").
+**Validator:** her sayı araç çıktısında ya da kullanıcı mesajında olmalı (Türkçe sayı biçimi, yuvarlama toleransı); `search_knowledge` kullanıldıysa cevaptaki `[kaynak: id]` dönen id'lerden biri olmalı; yasak ifadeler ("kesin onay", "garanti").
 
 ## 8. Hata yönetimi
 
@@ -165,7 +165,7 @@ Değiştirilebilir alanlar: tutar (yalnız azalır, en az %20'si), gelir (yalnı
 **Kurallar:**
 - Adaptör hatayı da çevirir: Google'ın hataları porttan içeri sızmaz, `LLMUnavailable` olur.
 - Yalnız `LLMUnavailable` yakalanır; `except Exception` yok. Bizim kod hatalarımız saklanmaz, patlar ve görünür.
-- Araç argüman hatası istisna değil JSON'dur (`{"hata": ..., "gecerli_alanlar": [...]}`), LLM'e döner ki kendini düzeltsin.
+- Araç argüman hatası istisna değil JSON'dur (`{"error": ..., "valid_fields": [...]}`), LLM'e döner ki kendini düzeltsin.
 - Açılışta `model.pkl` ya da `kb/` yoksa uygulama net mesajla durur (fail fast).
 
 **Katmanlar arası iletişim:**

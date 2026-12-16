@@ -145,7 +145,7 @@ def test_out_of_scope_returns_empty(): assert kb.search("futbol maçı kaç kaç
 **Interfaces:**
 - Consumes: `load_bundle`, `counterfactual`, `KnowledgeBase`
 - Produces:
-  - `class Toolbox(bundle, kb, app: dict)`: `risk_skoru() -> dict`, `degisiklik_hesapla(sabit_alanlar: list[str] = []) -> dict`, `senaryo_dene(degisiklikler: dict) -> dict`, `bilgi_ara(soru: str) -> dict`, `declarations() -> list` (Gemini function şemaları), `call(name, args) -> dict`
+  - `class Toolbox(bundle, kb, app: dict)`: `get_risk_score() -> dict`, `compute_changes(fixed_fields: list[str] = []) -> dict`, `try_scenario(changes: dict) -> dict`, `search_knowledge(query: str) -> dict`, `declarations() -> list` (Gemini function şemaları), `call(name, args) -> dict`
   - `extract_numbers(text: str) -> list[float]` (Türkçe binlik "6.200", ondalık "0,32", yüzde "%32" → 32 ve 0.32 ikisi de aday)
   - `validate(answer: str, tool_outputs: list[dict], user_msg: str) -> tuple[bool, list[str]]` (sorun listesi)
   - `@dataclass AgentReply`: `text: str`, `trace: list[dict]`, `verified: bool`, `mode: Literal["gemini", "offline"]`
@@ -155,13 +155,13 @@ def test_out_of_scope_returns_empty(): assert kb.search("futbol maçı kaç kaç
 ```python
 def test_extract_turkish_numbers(): assert {6200.0, 32.0} <= set(extract_numbers("tutarı 6.200$ yap, risk %32"))
 def test_validator_catches_invented_number(): ok, issues = validate("Riskin %71", [{"p": 0.32}], ""); assert not ok
-def test_validator_accepts_tool_numbers(): assert validate("Riskin %32", [{"risk_yuzde": 32.0}], "")[0]
-def test_validator_requires_source_when_rag_used(): assert not validate("Borç/gelir oranı ...", [{"tool": "bilgi_ara", "sonuclar": [{"id": "x"}]}], "")[0]
+def test_validator_accepts_tool_numbers(): assert validate("Riskin %32", [{"risk_percent": 32.0}], "")[0]
+def test_validator_requires_source_when_rag_used(): assert not validate("Borç/gelir oranı ...", [{"tool": "search_knowledge", "sonuclar": [{"id": "x"}]}], "")[0]
 def test_offline_mode_without_key(monkeypatch): monkeypatch.delenv("GEMINI_API_KEY", raising=False); r = Agent(tb).ask("neden riskliyim?"); assert r.mode == "offline" and r.text
-def test_fake_client_tool_loop(): ...  # sahte client önce risk_skoru çağırır sonra metin döner → trace uzunluğu 1, verified True
+def test_fake_client_tool_loop(): ...  # sahte client önce get_risk_score çağırır sonra metin döner → trace uzunluğu 1, verified True
 ```
 - [ ] **Step 2:** Run → FAIL
-- [ ] **Step 3:** Implement. Ajan döngüsü: google-genai `generate_content` + `tools=[Tool(function_declarations=...)]`, otomatik function calling kapalı, elle döngü (≤5). Doğrulama başarısızsa sorunlarla bir kez yeniden sor; yine başarısızsa çevrimdışı şablon + `verified=False`. Çevrimdışı yönlendirici: mesajda "neden/risk" → risk_skoru + degisiklik_hesapla; "artıramam/değiştiremem" + alan adı → `sabit_alanlar`; "nedir/ne demek" → bilgi_ara; aksi halde kapsam dışı mesajı. Sistem talimatı spec'teki kuralları içerir.
+- [ ] **Step 3:** Implement. Ajan döngüsü: google-genai `generate_content` + `tools=[Tool(function_declarations=...)]`, otomatik function calling kapalı, elle döngü (≤5). Doğrulama başarısızsa sorunlarla bir kez yeniden sor; yine başarısızsa çevrimdışı şablon + `verified=False`. Çevrimdışı yönlendirici: mesajda "neden/risk" → get_risk_score + compute_changes; "artıramam/değiştiremem" + alan adı → `fixed_fields`; "nedir/ne demek" → search_knowledge; aksi halde kapsam dışı mesajı. Sistem talimatı spec'teki kuralları içerir.
 - [ ] **Step 4:** Run → PASS; `uv run python -c "..."` ile canlı bir soru (anahtar varsa) → Gemini modunda doğrulanmış cevap
 - [ ] **Step 5:** Commit "araçlar, doğrulayıcı ve Gemini ajanı"
 

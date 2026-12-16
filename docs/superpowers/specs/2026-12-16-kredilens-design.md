@@ -28,7 +28,7 @@ Ajan + RAG zorunlu değildi; Enes öğretici ve "afilli" olduğu için ekledi.
 ## Mimari
 ```
 Kullanıcı (form + sohbet) → Gemini ajanı (function calling, ≤5 araç çağrısı, temperature 0)
-   araçlar: risk_skoru | degisiklik_hesapla | senaryo_dene | bilgi_ara (RAG)
+   araçlar: get_risk_score | compute_changes | try_scenario | search_knowledge (RAG)
    → Doğrulayıcı (sayı + kaynak kontrolü) → Streamlit ekranı
 B planı: anahtar yok / kota dolu / doğrulama başarısız → kural tabanlı yönlendirici + şablon metin
 ```
@@ -70,12 +70,12 @@ B planı: anahtar yok / kota dolu / doğrulama başarısız → kural tabanlı y
 
 ### 5. Ajan (`agent.py`, `tools.py`)
 - google-genai function calling, model `GEMINI_MODEL` (varsayılan gemini-2.5-flash), temperature 0.
-- Sistem talimatı: sayıları yalnızca araç çıktılarından al, bilgi sorularında `bilgi_ara` kullan ve `[kaynak: id]` yaz, tıbbi/hukuki/kesin finansal hüküm verme.
+- Sistem talimatı: sayıları yalnızca araç çıktılarından al, bilgi sorularında `search_knowledge` kullan ve `[kaynak: id]` yaz, tıbbi/hukuki/kesin finansal hüküm verme.
 - Döngü: en fazla 5 araç çağrısı; araç sonuçları iz (trace) olarak saklanır ve ekranda gösterilir.
 
 ### 6. Doğrulayıcı (`validator.py`)
 - Cevaptaki tüm sayılar çıkarılır; her biri araç çıktılarında ya da kullanıcı mesajında (yuvarlama toleransıyla) bulunmalı.
-- `bilgi_ara` kullanıldıysa cevapta geçerli bir `[kaynak: ...]` olmalı.
+- `search_knowledge` kullanıldıysa cevapta geçerli bir `[kaynak: ...]` olmalı.
 - Başarısızsa: bir kez "düzelt" talimatıyla yeniden denenir; yine başarısızsa şablon cevap + "insan kontrolü önerilir" rozeti.
 
 ### 7. Arayüz (`app.py`, Streamlit)
