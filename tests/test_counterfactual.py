@@ -43,7 +43,7 @@ def test_box_clips_and_redistributes():
 
 
 def test_box_sign_constraint_blocks_wrong_direction():
-    """İkinci alan yalnız artabilir (Δ ≥ 0) ama logit'i düşürmek için azalması gerekirdi → 0 kalır."""
+    """İkinci alan yalnız artabilir (Δ ≥ 0) ama logit düşsün diye azalmalıydı → 0 kalır."""
     delta, ok = solve_box(
         np.array([1.0, 1.0]), -2.0, lower=np.array([-5.0, 0.0]), upper=np.array([0.0, 5.0])
     )
