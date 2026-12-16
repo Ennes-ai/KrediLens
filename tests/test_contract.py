@@ -112,7 +112,7 @@ def test_ports_are_satisfied_structurally():
 
 def test_config_constants():
     assert config.MAX_TOOL_CALLS == 5
-    assert config.RAG_MIN_SCORE == 0.15
+    assert config.RAG_MIN_SCORE == 0.17
     assert config.CF_EPS == 0.05
     assert config.SEED == 42
     assert config.RETRY_DELAYS == (1, 2, 4)
