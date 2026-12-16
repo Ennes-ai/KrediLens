@@ -69,7 +69,15 @@ def test_result_types_hold_values():
         feasible=True,
         p_before=0.62,
         p_after=0.39,
-        changes={"loan_amnt": -4600.0},
+        changes=[
+            {
+                "field": "loan_amnt",
+                "label": "Kredi tutarı",
+                "from": 12000.0,
+                "to": 7400.0,
+                "unit": "$",
+            }
+        ],
         fixed=["person_income"],
     )
     chunk = Chunk(id="borc_gelir_orani", title="Borç/gelir", source="veri sözlüğü", text="...")

@@ -3,14 +3,11 @@
 import dataclasses
 
 import numpy as np
-import pandas as pd
 import pytest
 from sklearn.linear_model import LogisticRegression
 
 from kredilens.adapters.model_store import load_bundle, save_bundle
-from kredilens.core.data import FeatureSpace, add_log_features
-from kredilens.core.model import LogReg, RiskBundle, best_threshold, loss_grad_hess, sigmoid
-from kredilens.domain import Applicant
+from kredilens.core.model import LogReg, best_threshold, loss_grad_hess, sigmoid
 
 LAM = 1e-2
 
@@ -107,46 +104,8 @@ def test_best_threshold_maximizes_f1():
     assert 0.2 < best_threshold(p, y) <= 0.35
 
 
-def make_bundle(tmp_path=None) -> RiskBundle:
-    rows = [
-        (22, 15000, "RENT", 0.0, "PERSONAL", 15000, "Y", 2, 1),
-        (24, 20000, "RENT", 1.0, "VENTURE", 12000, "Y", 3, 1),
-        (26, 25000, "OTHER", 2.0, "MEDICAL", 14000, "N", 3, 1),
-        (35, 90000, "MORTGAGE", 10.0, "EDUCATION", 5000, "N", 9, 0),
-        (45, 120000, "OWN", 15.0, "HOMEIMPROVEMENT", 6000, "N", 15, 0),
-        (38, 70000, "MORTGAGE", 8.0, "DEBTCONSOLIDATION", 4000, "N", 12, 0),
-    ]
-    cols = [
-        "person_age",
-        "person_income",
-        "person_home_ownership",
-        "person_emp_length",
-        "loan_intent",
-        "loan_amnt",
-        "cb_person_default_on_file",
-        "cb_person_cred_hist_length",
-        "loan_status",
-    ]
-    df = add_log_features(pd.DataFrame(rows, columns=cols))
-    fs = FeatureSpace().fit(df)
-    model = LogReg(0.1).fit_newton(fs.transform(df), df.loan_status.to_numpy(float))
-    return RiskBundle(fs=fs, model=model, tau=0.5, metrics={"auc": 1.0})
-
-
-APPLICANT = Applicant(
-    person_age=23,
-    person_income=18000.0,
-    person_home_ownership="RENT",
-    person_emp_length=1.0,
-    loan_intent="VENTURE",
-    loan_amnt=14000.0,
-    cb_person_default_on_file="Y",
-    cb_person_cred_hist_length=2,
-)
-
-
-def test_bundle_score_flags_risky_applicant_with_factors():
-    r = make_bundle().score(APPLICANT)
+def test_bundle_score_flags_risky_applicant_with_factors(toy_bundle, risky_applicant):
+    r = toy_bundle.score(risky_applicant)
     assert 0.0 < r.probability < 1.0
     assert r.is_risky == (r.probability >= r.threshold)
     assert r.is_risky
@@ -154,20 +113,20 @@ def test_bundle_score_flags_risky_applicant_with_factors():
     assert all(c > 0 for _, c in r.top_factors)  # riski artıran etkenler
 
 
-def test_bundle_score_lower_for_safer_applicant():
-    b = make_bundle()
+def test_bundle_score_lower_for_safer_applicant(toy_bundle, risky_applicant):
+    b = toy_bundle
     safe = dataclasses.replace(
-        APPLICANT, person_income=100000.0, loan_amnt=4000.0, cb_person_default_on_file="N"
+        risky_applicant, person_income=100000.0, loan_amnt=4000.0, cb_person_default_on_file="N"
     )
-    assert b.score(safe).probability < b.score(APPLICANT).probability
+    assert b.score(safe).probability < b.score(risky_applicant).probability
 
 
-def test_bundle_round_trips_through_store(tmp_path):
-    b = make_bundle()
+def test_bundle_round_trips_through_store(tmp_path, toy_bundle, risky_applicant):
+    b = toy_bundle
     path = tmp_path / "model.pkl"
     save_bundle(b, path)
-    assert load_bundle(path).score(APPLICANT).probability == pytest.approx(
-        b.score(APPLICANT).probability
+    assert load_bundle(path).score(risky_applicant).probability == pytest.approx(
+        b.score(risky_applicant).probability
     )
 
 
