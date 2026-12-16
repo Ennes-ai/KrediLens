@@ -198,10 +198,11 @@ def part1(m: dict) -> list:
                 "<b>Enes Dursun (Matematiksel Model, Optimizasyon, LLM Ajanı ve Entegrasyon "
                 "Sorumlusu):</b> Veri ön işleme, numpy ile elle yazılmış lojistik regresyon "
                 "(gradyan inişi ve Newton), Lagrange/KKT öneri motoru, Gemini ajanı ve sayı "
-                "doğrulayıcısı, Streamlit arayüzü ve uçtan uca entegrasyondan sorumludur.",
-                "<b>Doğukan (Test, Doğrulama ve Sunum Sorumlusu):</b> Bilgi tabanı içeriğinin "
-                "denetimi, 20 test senaryosunun insan değerlendirmesi (1–5 puan), hata analizi ve "
-                "demo sunumunun hazırlanmasından sorumludur.",
+                "doğrulayıcısı ve uçtan uca entegrasyondan sorumludur.",
+                "<b>Doğukan (Arayüz, Test ve Sunum Sorumlusu):</b> Streamlit arayüzü ve "
+                "grafikler (Analiz, Sohbet, Model sekmeleri), bilgi tabanı içeriğinin denetimi, 20 "
+                "test senaryosunun insan değerlendirmesi (1–5 puan), hata analizi ve demo "
+                "sunumunun hazırlanmasından sorumludur.",
             ]
         )
     )
