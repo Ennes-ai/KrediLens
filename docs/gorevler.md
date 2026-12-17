@@ -130,7 +130,7 @@ Saatler tahmini; toplam ~12 saat. Bağımlılık: **⛓** işaretli görev, yan�
 - [ ] Ölçütler: karar değiştirme oranı, doğrulayıcı geçme oranı, doğru kaynak oranı, kapsam dışı reddetme oranı, senaryo tablosu
 - [ ] Her cevabı elle 1–5 puanla (insan değerlendirmesi sütunu)
 
-### D9. Sunum ve demo (1,5 sa)
+### D9. Sunum ve demo (1,5 sa) · ✅ Enes (docs/KrediLens_Sunum.pdf)
 - [ ] 8–10 slayt: problem → çözüm → mimari şeması → matematik (ödev = onay sınırı) → demo → sonuçlar → B planı → gelecek
 - [ ] Demo provası: bir riskli başvuru, "gelirimi artıramam" sorusu, bir bilgi sorusu, bir kapsam dışı soru
 - [ ] Öneri formundaki `[E3 sonrası]` yerlerini gerçek sonuçlarla doldur
